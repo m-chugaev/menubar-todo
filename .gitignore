@@ -1,0 +1,5 @@
+MenubarTodo.app
+MenubarTodo.zip
+*.o
+.DS_Store
+build/
