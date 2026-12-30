@@ -1,6 +1,6 @@
 # Menubar Todo for macOS
 
-A small macOS menu bar app with two lists, **Goals** and **Tasks**. Add items, check them off, and drag them to reorder by importance.
+A small macOS menu bar app for your **tasks** and one yearly goal, **Income 2027**. Add tasks, check them off, drag them to reorder by importance, and track income toward 1 000 000 ₽.
 
 ![License: MIT](https://img.shields.io/badge/license-MIT-green)
 ![macOS](https://img.shields.io/badge/macOS-13%2B-lightgrey?logo=apple&logoColor=white)
@@ -9,11 +9,15 @@ A small macOS menu bar app with two lists, **Goals** and **Tasks**. Add items, c
 ## Features
 
 - **Menu bar icon**: a checklist symbol with the number of open tasks next to it. Click it to open the panel.
-- **Goals and Tasks**: two sections in one panel, each with its own quick-add field. Press Return to add an item; new items go to the bottom of the list.
-- **Importance by order**: open items are numbered 1, 2, 3… from top to bottom. The top item is shown in bold on a highlighted background. Drag a row to move it, or right-click it and choose **Move Up**, **Move Down**, or **Move to Top**.
-- **Complete**: tick the checkbox. Completed items move to a collapsible **Done** area at the bottom of their section, which has a **Clear done** button. Unticking an item returns it to the open list.
-- **Rename**: double-click an item, or right-click it and choose **Rename**. Return saves, Escape cancels.
-- **Delete**: right-click an item and choose **Delete**, or hover over it and click the ✕ button.
+- **Tasks on top**: a quick-add field. Press Return to add a task; new tasks go to the bottom of the list. Rows have no numbers, and the checkbox is centered vertically next to the title.
+- **Importance by order**: the task at the top is the most important. Drag a row to move it, or right-click it and choose **Move Up**, **Move Down**, or **Move to Top**.
+- **Complete**: tick the checkbox. Completed tasks move to a collapsible **Done** area, which has a **Clear done** button. Unticking a task returns it to the open list.
+- **Rename**: double-click a task, or right-click it and choose **Rename**. Return saves, Escape cancels.
+- **Delete**: right-click a task and choose **Delete**, or hover over it and click the ✕ button.
+- **Income 2027 at the bottom**: one built-in goal with a default target of 1 000 000 ₽. The compact block shows the current total against the target, the percentage, and a slim progress bar stacked by source color.
+- **Pace**: one short line compares the total with the plan for the year (target × day of year / days in 2027): **Ahead …** or **Behind …**. Before January 1, 2027 it says **Starts Jan 1, 2027**.
+- **Add income**: the small **+** on the goal block opens a compact form with an amount and a source (**Content**, **Blog**, **Freelance**, **Other**). Return or **Add** saves it with today's date. **Note and date…** reveals an optional note and a different date.
+- **Details**: click the goal block or the chevron to expand the breakdown by source (sum and share), the monthly amount needed for the rest of the year, the target with an **Edit** control, and the list of entries (newest first). Delete an entry with its context menu or the ✕ shown on hover. Details are collapsed by default, and the expanded or collapsed state is remembered.
 - **Launch at login**: a checkbox in the footer, using `SMAppService`.
 - **Quit**: the **Quit** button in the footer (⌘Q).
 - **Local data only**: everything is stored in a JSON file on the Mac.
@@ -67,13 +71,15 @@ open MenubarTodo.app
 
 ## Data
 
-Items are saved to:
+Tasks, income entries, and the income target are saved to:
 
 ```
 ~/Library/Application Support/MenubarTodo/todos.json
 ```
 
 The file is written after every change. The folder button in the footer shows the file in Finder.
+
+Version 1.1 replaces the Goals list with the Income 2027 goal. Existing tasks are kept. Goals saved by version 1.0 are no longer shown, but they stay in `todos.json`. The file is read leniently: missing fields get default values, and one unreadable record does not drop the others.
 
 ## Uninstall
 
@@ -87,8 +93,8 @@ The GitHub Actions workflow [`.github/workflows/build.yml`](.github/workflows/bu
 
 ```
 Sources/MenubarTodoApp.swift   App entry point and menu bar icon
-Sources/ContentView.swift      Panel UI: sections, rows, drag and drop, footer
-Sources/TodoStore.swift        Data model and JSON persistence
+Sources/ContentView.swift      Panel UI: tasks, income goal, drag and drop, footer
+Sources/TodoStore.swift        Data model, income goal, and JSON persistence
 build.sh                       Build and sign script
 scripts/install.sh             Install the latest release
 ```
